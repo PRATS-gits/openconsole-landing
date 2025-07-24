@@ -6,7 +6,7 @@
 
 **Seamlessly integrate and manage your cloud infrastructure across AWS, GCP, and Azure**
 
-[![Built with Astro](https://astro.badg.es/v2/built-with-astro.svg)](https://astro.build)
+[![Built with Astro](https://img.shields.io/badge/Astro-5.12.3-61DAFB?logo=astro)](https://astro.build)
 [![React](https://img.shields.io/badge/React-19.1.0-61DAFB?logo=react)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)](https://typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1.11-06B6D4?logo=tailwindcss)](https://tailwindcss.com)

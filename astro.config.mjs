@@ -26,7 +26,8 @@ export default defineConfig({
   ],
 
   // Site configuration for SEO and deployment
-  site: 'https://openconsole.dev',
+  site: process.env.PUBLIC_BASE_URL || 'https://prats-gits.github.io',
+  base: process.env.NODE_ENV === 'production' ? '/openconsole-astro-site/' : '/',
   
   // Output configuration
   output: 'static',
