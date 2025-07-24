@@ -1,4 +1,9 @@
-name: Deploy OpenConsole to GitHub Pages (Working)
+# DISABLED: Using gh-pages.yml workflow instead
+# This workflow was causing issues with GitHub Pages deployment
+# The new gh-pages.yml workflow uses peaceiris/actions-gh-pages 
+# which creates a proper gh-pages branch like the React+Vite project
+
+# name: Deploy OpenConsole to GitHub Pages (Working)
 
 on:
   # Trigger on pushes to deploy branch
