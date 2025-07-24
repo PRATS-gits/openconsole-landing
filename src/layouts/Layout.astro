@@ -24,8 +24,8 @@ import '../styles/global.css';
 // Generate canonical URL
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
 
-// Generate Open Graph image URL
-const ogImageURL = new URL(ogImage, Astro.site).href;
+// Generate Open Graph image URL with proper base path
+const ogImageURL = new URL(import.meta.env.BASE_URL + ogImage.replace('/', ''), Astro.site).href;
 
 // Structured data for better SEO
 const structuredData = {
@@ -54,7 +54,7 @@ const structuredData = {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL + 'favicon.svg'} />
 		<meta name="generator" content={Astro.generator} />
 		
 		<!-- Canonical URL -->

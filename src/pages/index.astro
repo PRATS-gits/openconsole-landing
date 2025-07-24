@@ -28,17 +28,17 @@ import {
 const integrations = [
 	{
 		name: "AWS",
-		customSvg: "/icons/aws-svgrepo-com.svg",
+		customSvg: import.meta.env.BASE_URL + "icons/aws-svgrepo-com.svg",
 		color: "#FF9900"
 	},
 	{
 		name: "Google Cloud",
-		customSvg: "/icons/gcp-svgrepo-com.svg", 
+		customSvg: import.meta.env.BASE_URL + "icons/gcp-svgrepo-com.svg", 
 		color: "#4285F4"
 	},
 	{
 		name: "Azure",
-		customSvg: "/icons/azure-svgrepo-com.svg",
+		customSvg: import.meta.env.BASE_URL + "icons/azure-svgrepo-com.svg",
 		color: "#0078D4"
 	},
 	{
@@ -193,7 +193,7 @@ const features = [
 						<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 							<div class="bg-gradient-to-br from-orange-800/40 to-orange-900/20 p-6 rounded-lg border border-orange-500/30 hover:border-orange-400/50 hover:shadow-lg hover:shadow-orange-500/20 transition-all duration-300 group/card">
 								<div class="w-12 h-12 bg-orange-900/50 rounded-lg flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform duration-300">
-									<img src="/icons/aws-svgrepo-com.svg" alt="AWS" class="w-8 h-8 filter brightness-110" />
+									<img src={import.meta.env.BASE_URL + "icons/aws-svgrepo-com.svg"} alt="AWS" class="w-8 h-8 filter brightness-110" />
 								</div>
 								<h3 class="text-white font-semibold mb-2 group-hover/card:text-orange-300 transition-colors duration-300">AWS Integration</h3>
 								<p class="text-gray-400 text-sm group-hover/card:text-gray-300 transition-colors duration-300">Connect and manage your AWS resources seamlessly</p>
@@ -205,7 +205,7 @@ const features = [
 							
 							<div class="bg-gradient-to-br from-blue-800/40 to-blue-900/20 p-6 rounded-lg border border-blue-500/30 hover:border-blue-400/50 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 group/card">
 								<div class="w-12 h-12 bg-white/90 rounded-lg flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform duration-300">
-									<img src="/icons/gcp-svgrepo-com.svg" alt="GCP" class="w-8 h-8" />
+									<img src={import.meta.env.BASE_URL + "icons/gcp-svgrepo-com.svg"} alt="GCP" class="w-8 h-8" />
 								</div>
 								<h3 class="text-white font-semibold mb-2 group-hover/card:text-blue-300 transition-colors duration-300">GCP Services</h3>
 								<p class="text-gray-400 text-sm group-hover/card:text-gray-300 transition-colors duration-300">Full Google Cloud Platform integration</p>
@@ -217,7 +217,7 @@ const features = [
 							
 							<div class="bg-gradient-to-br from-blue-800/40 to-purple-900/20 p-6 rounded-lg border border-blue-500/30 hover:border-purple-400/50 hover:shadow-lg hover:shadow-purple-500/20 transition-all duration-300 group/card">
 								<div class="w-12 h-12 bg-blue-600/80 rounded-lg flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform duration-300">
-									<img src="/icons/azure-svgrepo-com.svg" alt="Azure" class="w-6 h-6 filter brightness-110" />
+									<img src={import.meta.env.BASE_URL + "icons/azure-svgrepo-com.svg"} alt="Azure" class="w-6 h-6 filter brightness-110" />
 								</div>
 								<h3 class="text-white font-semibold mb-2 group-hover/card:text-purple-300 transition-colors duration-300">Azure Ready</h3>
 								<p class="text-gray-400 text-sm group-hover/card:text-gray-300 transition-colors duration-300">Microsoft Azure support and monitoring</p>
@@ -491,7 +491,7 @@ const features = [
 				<div>
 					<div class="flex items-center space-x-2 mb-4">
 						<div class="w-10 h-10 flex items-center justify-center">
-							<img src="/icons/OpenConsole.svg" alt="OpenConsole Logo" class="w-10 h-10 object-contain" />
+							<img src={import.meta.env.BASE_URL + "icons/OpenConsole.svg"} alt="OpenConsole Logo" class="w-10 h-10 object-contain" />
 						</div>
 						<span class="text-xl font-bold text-white">OpenConsole</span>
 					</div>
