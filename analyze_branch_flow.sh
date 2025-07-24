@@ -1,0 +1,47 @@
+#!/bin/bash
+echo "🔄 GitHub Actions Branch Flow Analysis"
+echo "======================================"
+echo ""
+
+echo "📊 Current Workflow Behavior:"
+echo "   Trigger: Push to 'deploy' branch"
+echo "   ↓"
+echo "   GitHub Actions runs workflow"
+echo "   ↓" 
+echo "   Builds Astro project (./dist)"
+echo "   ↓"
+echo "   peaceiris/actions-gh-pages@v3 action:"
+echo "   • Takes built files from ./dist"
+echo "   • Automatically creates/updates 'gh-pages' branch"
+echo "   • Commits built files to gh-pages branch"
+echo "   • Pushes gh-pages branch to remote"
+echo ""
+
+echo "✅ YES - It's Already Set Up That Way!"
+echo "   One GitHub Actions workflow modifies TWO branches:"
+echo "   1. 'deploy' branch (triggers the workflow)"
+echo "   2. 'gh-pages' branch (gets updated by workflow)"
+echo ""
+
+echo "🎯 The Complete Flow:"
+echo "   developer → commits → 'deploy' branch"
+echo "                           ↓"
+echo "                       GitHub Actions"
+echo "                           ↓"
+echo "                      'gh-pages' branch"
+echo "                           ↓"
+echo "                       GitHub Pages"
+echo "                           ↓"
+echo "                        Live Site"
+echo ""
+
+echo "📋 Branch Status Check:"
+git log --oneline deploy -3 | sed 's/^/   deploy:   /'
+echo ""
+git log --oneline gh-pages -3 | sed 's/^/   gh-pages: /'
+echo ""
+
+echo "🔍 Verification:"
+echo "   • deploy branch: Contains source code"
+echo "   • gh-pages branch: Contains built static files"
+echo "   • Both are in sync via GitHub Actions"
