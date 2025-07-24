@@ -1,18 +1,19 @@
-name: Deploy OpenConsole to GitHub Pages
+name: Deploy OpenConsole to GitHub Pages (DISABLED - Use deploy-alternative.yml)
 
 on:
-  # Trigger on pushes to deploy branch
-  push:
-    branches: [deploy]
-  
-  # Allow manual trigger from Actions tab
+  # DISABLED - Workflow disabled due to environment protection issues
+  # Use deploy-alternative.yml instead
   workflow_dispatch:
+    inputs:
+      force_enable:
+        description: 'Force enable this workflow (use alternative instead)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: read
   pages: write
   id-token: write
-  # Add additional permissions for repository management
   actions: read
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
