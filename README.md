@@ -1,4 +1,4 @@
-# OpenConsole - Un<div align="center">
+# OpenConsole - Unified Cloud Console<div align="center">
 
 ## 📖 [**Live Demo**](https://prats-gits.github.io/openconsole-astro-site/) • [Documentation](#-documentation) • [Report Bug](https://github.com/PRATS-gits/openconsole-astro-site/issues) • [Request Feature](https://github.com/PRATS-gits/openconsole-astro-site/issues)
 
@@ -22,8 +22,6 @@
 - [🎯 Roadmap](#-roadmap)
 - [📄 License](#-license)
 - [🙋‍♂️ Support](#️-support)
-
----loud Console
 
 <div align="center">
   
