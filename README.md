@@ -11,7 +11,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)](https://typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1.11-06B6D4?logo=tailwindcss)](https://tailwindcss.com)
 
-[🚀 Live Demo](#) • [📖 Documentation](#documentation) • [🐛 Report Bug](https://github.com/PRATS-gits/openconsole-astro-site/issues) • [💡 Request Feature](https://github.com/PRATS-gits/openconsole-astro-site/issues)
+[🚀 Live Demo](https://prats-gits.github.io/openconsole-astro-site/) • [📖 Documentation](#documentation) • [🐛 Report Bug](https://github.com/PRATS-gits/openconsole-astro-site/issues) • [💡 Request Feature](https://github.com/PRATS-gits/openconsole-astro-site/issues)
 
 </div>
 
@@ -85,6 +85,7 @@ This project is built with modern web technologies for optimal performance and d
 | `npm run dev` | Start development server at `localhost:4321` |
 | `npm run build` | Build production site to `./dist/` |
 | `npm run preview` | Preview production build locally |
+| `npm run deploy` | Deploy to GitHub Pages (triggers CI/CD) |
 | `npm run astro` | Run Astro CLI commands |
 
 ## 📁 Project Structure
@@ -130,6 +131,24 @@ OpenConsole features a professional dark theme with carefully crafted design tok
 
 ## 🚀 Deployment
 
+### Automated CI/CD Pipeline
+
+This project includes a complete CI/CD pipeline using GitHub Actions:
+
+- **Automated Builds**: Every push to the `deploy` branch triggers an automated build
+- **GitHub Pages Deployment**: Successful builds are automatically deployed to GitHub Pages
+- **Live Site**: [https://prats-gits.github.io/openconsole-astro-site/](https://prats-gits.github.io/openconsole-astro-site/)
+
+### Manual Deployment
+
+```bash
+# Build for production
+npm run build
+
+# Deploy to GitHub Pages (triggers CI/CD)
+npm run deploy
+```
+
 ### Building for Production
 
 ```bash
@@ -140,9 +159,9 @@ The built site will be in `./dist/` directory, ready for deployment to any stati
 
 ### Deployment Options
 
+- **GitHub Pages** ✅ - Currently deployed with automated CI/CD
 - **Vercel** - Recommended for best performance
 - **Netlify** - Easy setup with Git integration
-- **GitHub Pages** - Free hosting for public repositories
 - **Cloudflare Pages** - Global CDN with edge computing
 
 ## 🧪 Development
@@ -199,9 +218,10 @@ This project is private and proprietary. All rights reserved.
 - [x] **Phase 2**: Component Migration (shadcn/ui integration)
 - [x] **Phase 3**: Feature Implementation (Interactive components)
 - [x] **Phase 4**: Optimization (SEO, Performance, Dark theme)
-- [ ] **Phase 5**: Authentication & Dashboard
-- [ ] **Phase 6**: Cloud Provider Integrations
-- [ ] **Phase 7**: Advanced Features & Analytics
+- [x] **Phase 5**: CI/CD & Deployment (GitHub Actions, Live site)
+- [ ] **Phase 6**: Authentication & Dashboard
+- [ ] **Phase 7**: Cloud Provider Integrations
+- [ ] **Phase 8**: Advanced Features & Analytics
 
 ---
 
