@@ -294,16 +294,20 @@ openconsole-astro-site/
 **Phase 5: CI/CD & Deployment** ✅ **COMPLETE**  
 
 **Phase 5 CI/CD & Deployment Summary:**
-- ✅ GitHub Actions workflow implementation (deploy-working.yml)
-- ✅ Automated deployment pipeline for GitHub Pages  
-- ✅ Branch strategy: main for development, deploy for CI/CD triggers
+- ✅ GitHub Actions workflow implementation (deploy-production.yml) - **MIGRATED FROM REACT+VITE PATTERN**
+- ✅ Automated deployment pipeline for GitHub Pages using peaceiris/actions-gh-pages
+- ✅ Branch strategy: main for development, deploy for production triggers (REPLICATED SUCCESSFUL PATTERN)
 - ✅ Deployment scripts and automation (deploy.sh, preview-gh-pages.sh)
 - ✅ GitHub Pages configuration with proper base paths
 - ✅ Environment protection rules handling and resolution
 - ✅ Successful site deployment at https://prats-gits.github.io/openconsole-astro-site/
 - ✅ Production build optimization for static hosting
 - ✅ Automated testing and build verification
-- ✅ CI/CD pipeline monitoring and error resolution
+- ✅ CI/CD pipeline monitoring and error resolution  
+- ✅ **NEW**: Deployment strategy replicated from successful React+Vite project (openconsole-onboard-1)
+- ✅ **NEW**: Single reliable workflow replacing conflicting multiple workflows
+- ✅ **NEW**: npm ci dependency consistency for reliable builds
+- ✅ **NEW**: Deploy branch trigger prevents accidental production deployments
 
 **Phase 3 Enhancements Summary:**
 - ✅ Enhanced Navigation with smooth animations and interactive elements
@@ -362,9 +366,10 @@ The project foundation is rock-solid and modern. All integrations are working fl
 1. **✅ Git Repository**: Initialized and configured
 2. **✅ Initial Commit**: All Phase 1-5 work committed
 3. **✅ GitHub Connection**: Connected to remote repository
-4. **✅ CI/CD Pipeline**: Automated deployment system operational
-5. **✅ Live Deployment**: Site successfully deployed and accessible
-6. **⏳ Branch Protection**: Set up main branch protection rules (Optional)
+4. **✅ CI/CD Pipeline**: **ENHANCED** - Deployment system replicated from successful React+Vite pattern
+5. **✅ Live Deployment**: Site successfully deployed with new branch-based strategy (deploy branch → gh-pages)
+6. **✅ Deployment Documentation**: Comprehensive DEPLOYMENT_GUIDE.md created with full process
+7. **⏳ Branch Protection**: Set up main branch protection rules (Optional)
 7. **⏳ Advanced CI/CD**: Future automation enhancements (Optional)
 
 **Git Status**: 🎯 Fully operational with live deployment and automated CI/CD!
