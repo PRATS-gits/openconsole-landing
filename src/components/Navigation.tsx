@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
 
-export const Navigation: React.FC = () => {
+interface NavigationProps {
+  baseUrl?: string;
+}
+
+export const Navigation: React.FC<NavigationProps> = ({ baseUrl = '/' }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -13,7 +17,7 @@ export const Navigation: React.FC = () => {
             <div className="w-10 h-10 flex items-center justify-center group">
               <a href="/" className="transition-transform duration-300 hover:scale-110">
                 <img 
-                  src="/icons/OpenConsole.svg" 
+                  src={`${baseUrl}icons/OpenConsole.svg`}
                   alt="OpenConsole Logo" 
                   className="w-10 h-10 object-contain filter brightness-110 hover:brightness-125 transition-all duration-300" 
                 />
