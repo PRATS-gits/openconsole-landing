@@ -1,11 +1,8 @@
 name: CI/CD Pipeline
 
 on:
-  # Trigger on pushes to main branch (for testing)
-  push:
-    branches: [main]
-  
-  # Trigger on pull requests to main branch
+  # Trigger on pull requests to main branch only
+  # (Main branch pushes should only trigger deployment workflow on deploy branch)
   pull_request:
     branches: [main]
 
