@@ -9,7 +9,7 @@
     "astro": "astro",
     "check": "astro check",
     "preview:gh-pages": "node scripts/scripts/preview-gh-pages.js",
-    "deploy": "bash scripts/scripts/deploy.sh"
+    "deploy": "git push origin main"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
