@@ -34,19 +34,10 @@ export const cloudProviders: CloudProvider[] = [
     gradient: "from-blue-600 to-blue-400",
     features: ["Virtual Machines", "Blob Storage", "Azure Functions", "SQL Database"],
     status: "active"
-  },
-  {
-    name: "DigitalOcean",
-    id: "do-provider",
-    logo: "digitalocean",
-    iconName: "siDigitalocean",
-    color: "#0080FF",
-    description: "DigitalOcean Cloud",
-    gradient: "from-blue-500 to-blue-300",
-    features: ["Droplets", "Spaces", "Functions", "Managed Databases"],
-    status: "active"
   }
 ];
 
+export default cloudProviders;
+
 // Main cloud providers for hero section
-export const heroCloudProviders = cloudProviders.slice(0, 4);
+export const heroCloudProviders = cloudProviders.slice(0, 3);

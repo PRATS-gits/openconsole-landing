@@ -61,8 +61,8 @@ const { className = '' } = Astro.props;
     </div>
     
     <!-- Cloud provider showcase -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto animate-fade-in-up animation-delay-800">
-      {cloudProviders.slice(0, 4).map((provider) => (
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto animate-fade-in-up animation-delay-800">
+      {cloudProviders.slice(0, 3).map((provider) => (
         <CloudCard provider={provider} />
       ))}
     </div>

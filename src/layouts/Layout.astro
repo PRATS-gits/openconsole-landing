@@ -28,12 +28,13 @@ import '../styles/global.css';
 // Generate canonical URL
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
 
-// Critical resources to preload
+// Critical resources to preload with proper base path
+const baseUrl = import.meta.env.BASE_URL || '/';
 const criticalResources = [
-	'/icons/aws-svgrepo-com.svg',
-	'/icons/gcp-svgrepo-com.svg',
-	'/icons/azure-svgrepo-com.svg',
-	'/icons/OpenConsole.svg'
+	`${baseUrl}icons/aws-svgrepo-com.svg`,
+	`${baseUrl}icons/gcp-svgrepo-com.svg`,
+	`${baseUrl}icons/azure-svgrepo-com.svg`,
+	`${baseUrl}icons/OpenConsole.svg`
 ];
 
 // Performance optimization flags
