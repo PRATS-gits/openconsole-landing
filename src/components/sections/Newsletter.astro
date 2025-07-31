@@ -1,0 +1,191 @@
+---
+// Newsletter signup section with enhanced form
+import { Mail, ArrowRight, ShieldCheck, Calendar, Unlink } from 'lucide-react';
+
+interface Props {
+  className?: string;
+}
+
+const { className = '' } = Astro.props;
+---
+
+<section 
+  id="newsletter" 
+  class={`py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden ${className}`}
+>
+  <!-- Background gradient with pattern -->
+  <div class="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600"></div>
+  <div class="absolute inset-0 bg-black/20"></div>
+  
+  <!-- Animated background pattern -->
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-0 left-1/4 w-72 h-72 bg-white rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
+    <div class="absolute top-0 right-1/4 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-2000"></div>
+    <div class="absolute bottom-0 left-1/3 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-4000"></div>
+  </div>
+  
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+    <!-- Newsletter content -->
+    <div class="mb-12 animate-fade-in-up">
+      <h2 class="text-4xl font-bold text-white mb-4">
+        Stay updated with OpenConsole
+      </h2>
+      <p class="text-xl text-blue-100 max-w-2xl mx-auto">
+        Get the latest updates on new features, integrations, and best practices 
+        for multi-cloud management delivered to your inbox.
+      </p>
+    </div>
+
+    <!-- Newsletter form -->
+    <form 
+      class="max-w-md mx-auto animate-fade-in-up animation-delay-300"
+      id="newsletter-form"
+    >
+      <div class="flex flex-col sm:flex-row gap-4">
+        <div class="flex-1 relative">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            placeholder="Enter your email address"
+            class="w-full px-6 py-4 text-gray-900 bg-white/95 border border-white/20 rounded-lg 
+                   focus:ring-4 focus:ring-blue-300/50 focus:border-blue-300 
+                   placeholder-gray-500 transition-all duration-300
+                   backdrop-blur-sm"
+          />
+          <div class="absolute inset-y-0 right-0 flex items-center pr-6 pointer-events-none">
+            <Mail className="w-5 h-5 text-gray-400" />
+          </div>
+        </div>
+        
+        <button
+          type="submit"
+          class="px-8 py-4 bg-white text-blue-600 font-semibold rounded-lg
+                 hover:bg-blue-50 hover:scale-105 active:scale-95
+                 focus:ring-4 focus:ring-white/50 focus:outline-none
+                 transition-all duration-300 shadow-lg hover:shadow-xl
+                 group whitespace-nowrap"
+        >
+          <span class="flex items-center gap-2">
+            Subscribe
+            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+          </span>
+        </button>
+      </div>
+      
+      <!-- Form status message -->
+      <div id="form-message" class="mt-4 text-sm text-blue-100 hidden"></div>
+    </form>
+
+    <!-- Newsletter benefits -->
+    <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 text-blue-100 animate-fade-in-up animation-delay-600">
+      <div class="flex items-center justify-center gap-3">
+        <ShieldCheck className="w-5 h-5 text-green-300" />
+        <span class="text-sm">No spam, ever</span>
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <Calendar className="w-5 h-5 text-blue-300" />
+        <span class="text-sm">Monthly updates</span>
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <Unlink className="w-5 h-5 text-purple-300" />
+        <span class="text-sm">Unsubscribe anytime</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .animate-fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .animation-delay-300 {
+    animation-delay: 0.3s;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 0.6s;
+  }
+  
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script>
+  // Newsletter form handling
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('newsletter-form') as HTMLFormElement;
+    const messageDiv = document.getElementById('form-message') as HTMLDivElement;
+    
+    if (form && messageDiv) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const emailInput = form.querySelector('#email') as HTMLInputElement;
+        const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+        
+        // Basic validation
+        if (!emailInput.value || !emailInput.validity.valid) {
+          showMessage('Please enter a valid email address.', 'error');
+          return;
+        }
+        
+        // Disable form during submission
+        submitButton.disabled = true;
+        submitButton.textContent = 'Subscribing...';
+        
+        try {
+          // Simulate API call (replace with actual endpoint)
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          
+          showMessage('Thank you for subscribing! Check your email for confirmation.', 'success');
+          form.reset();
+        } catch (error) {
+          showMessage('Something went wrong. Please try again later.', 'error');
+        } finally {
+          // Re-enable form
+          submitButton.disabled = false;
+          submitButton.innerHTML = `
+            <span class="flex items-center gap-2">
+              Subscribe
+              <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </span>
+          `;
+        }
+      });
+    }
+    
+    function showMessage(message: string, type: 'success' | 'error') {
+      messageDiv.textContent = message;
+      messageDiv.className = `mt-4 text-sm ${type === 'success' ? 'text-green-300' : 'text-red-300'}`;
+      messageDiv.classList.remove('hidden');
+      
+      // Hide message after 5 seconds
+      setTimeout(() => {
+        messageDiv.classList.add('hidden');
+      }, 5000);
+    }
+  });
+</script>

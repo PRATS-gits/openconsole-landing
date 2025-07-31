@@ -22,6 +22,7 @@ export default defineConfig({
       Image: true,
       JavaScript: true,
       SVG: true,
+      Logger: 1
     })
   ],
 
@@ -32,10 +33,11 @@ export default defineConfig({
   // Output configuration
   output: 'static',
   
-  // Build optimizations
+  // Enhanced build optimizations
   build: {
     format: 'directory',
     inlineStylesheets: 'auto',
+    assets: '_astro',
     concurrency: 1,
     client: './client'
   },
@@ -51,13 +53,13 @@ export default defineConfig({
     ]
   },
 
-  // Performance optimizations
+  // Enhanced performance optimizations
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'viewport'
   },
 
-  // Vite configuration for enhanced performance
+  // Advanced Vite configuration for maximum performance
   vite: {
     plugins: [tailwindcss()],
     build: {
@@ -67,14 +69,50 @@ export default defineConfig({
       rollupOptions: {
         output: {
           manualChunks: {
-            react: ['react', 'react-dom'],
-            ui: ['@radix-ui/react-slot', '@radix-ui/react-avatar', '@radix-ui/react-tooltip']
-          }
+            'react-vendor': ['react', 'react-dom'],
+            'ui-components': [
+              '@radix-ui/react-slot', 
+              '@radix-ui/react-avatar', 
+              '@radix-ui/react-tooltip',
+              '@radix-ui/react-dropdown-menu'
+            ],
+            'icons': ['lucide-react'],
+            'simple-icons': ['simple-icons'],
+            'utils': ['clsx', 'tailwind-merge'],
+            'animations': ['framer-motion']
+          },
+          assetFileNames: 'assets/[name].[hash][extname]',
+          chunkFileNames: 'assets/[name].[hash].js',
+          entryFileNames: 'assets/[name].[hash].js'
         }
-      }
+      },
+      chunkSizeWarningLimit: 600
+    },
+    optimizeDeps: {
+      include: ['react', 'react-dom', 'lucide-react', 'clsx'],
+      exclude: ['simple-icons']
     },
     ssr: {
       noExternal: ['@radix-ui/*']
+    },
+    // Enhanced performance settings
+    esbuild: {
+      target: 'es2020',
+      platform: 'browser',
+      format: 'esm'
+    },
+    css: {
+      devSourcemap: false
+    }
+  },
+
+  // Security and performance headers
+  server: {
+    headers: {
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'X-XSS-Protection': '1; mode=block',
+      'Referrer-Policy': 'strict-origin-when-cross-origin'
     }
   }
 });
