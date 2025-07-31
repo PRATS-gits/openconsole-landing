@@ -16,7 +16,6 @@ export function SimpleIconRenderer({ iconName, size = 24, color, className = '' 
     'aws': 'AWS',
     'gcp': 'GCP', 
     'azure': 'AZ',
-    'digitalocean': 'DO',
     'docker': '🐳',
     'kubernetes': '☸️',
     'github': '📁',

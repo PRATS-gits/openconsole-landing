@@ -1,6 +1,7 @@
 // Smart cloud provider icon resolver component
 import React from 'react';
 import type { CloudProvider } from '../../types/data';
+import { generateAssetPath } from '../../utils/seo';
 
 interface Props {
   provider: CloudProvider;
@@ -11,9 +12,13 @@ interface Props {
 export function CloudProviderIcon({ provider, size = 24, className = '' }: Props) {
   // Custom SVG takes priority
   if (provider.customSvg) {
+    // Get base URL from meta environment, fallback to '/'
+    const baseUrl = (import.meta as any).env?.BASE_URL || '/';
+    const iconPath = generateAssetPath(provider.customSvg, baseUrl);
+    
     return (
       <img
-        src={provider.customSvg}
+        src={iconPath}
         alt={`${provider.name} logo`}
         width={size}
         height={size}

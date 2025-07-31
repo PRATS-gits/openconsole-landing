@@ -61,3 +61,19 @@ export function generateTwitterCardData(title: string, description: string, imag
     "twitter:creator": "@openconsole"
   };
 }
+
+/**
+ * Generate proper asset path with base URL for GitHub Pages deployment
+ * @param assetPath - Relative asset path (e.g., "/icons/aws.svg")
+ * @param baseUrl - Base URL from import.meta.env.BASE_URL
+ * @returns Properly formatted asset path
+ */
+export function generateAssetPath(assetPath: string, baseUrl: string = '/'): string {
+  // Remove leading slash from asset path if present
+  const cleanAssetPath = assetPath.startsWith('/') ? assetPath.substring(1) : assetPath;
+  
+  // Ensure base URL ends with slash
+  const cleanBaseUrl = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  
+  return `${cleanBaseUrl}${cleanAssetPath}`;
+}

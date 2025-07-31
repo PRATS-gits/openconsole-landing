@@ -52,7 +52,6 @@ export const DEFAULT_SEO: SEOData = {
     "aws",
     "gcp", 
     "azure",
-    "digitalocean",
     "kubernetes",
     "docker",
     "devops",
