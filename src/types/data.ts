@@ -11,7 +11,6 @@ export interface CloudProvider {
   status: 'active' | 'coming-soon' | 'beta';
   href?: string;
   customSvg?: string;
-  iconName?: string;
   color?: string;
 }
 
