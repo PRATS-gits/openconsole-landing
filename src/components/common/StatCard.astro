@@ -1,0 +1,82 @@
+---
+// Statistics display card component
+import type { Stat, PerformanceMetric } from '../../types/data';
+
+interface Props {
+  stat: Stat | PerformanceMetric;
+  index?: number;
+  className?: string;
+}
+
+const { stat, index = 0, className = '' } = Astro.props;
+const animationDelay = `${400 + (index * 100)}ms`;
+---
+
+<div class={`group p-6 bg-white/5 rounded-lg border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all duration-300 animate-fade-in-up ${className}`} style={{ animationDelay }}>
+  <!-- Stat value -->
+  <div class={`text-3xl font-bold mb-2 group-hover:scale-105 transition-transform duration-300 ${stat.color}`}>
+    {stat.value}
+  </div>
+  
+  <!-- Stat label -->
+  <div class="text-gray-300 group-hover:text-gray-200 transition-colors duration-300">
+    {stat.label}
+  </div>
+  
+  <!-- Optional description for Stat type -->
+  {'description' in stat && stat.description && (
+    <div class="text-xs text-gray-500 mt-1 group-hover:text-gray-400 transition-colors duration-300">
+      {stat.description}
+    </div>
+  )}
+  
+  <!-- Optional trend indicator for Stat type -->
+  {'trend' in stat && stat.trend && (
+    <div class="flex items-center mt-2">
+      <div class={`w-2 h-2 rounded-full mr-2 ${
+        stat.trend === 'up' ? 'bg-green-400' : 
+        stat.trend === 'down' ? 'bg-red-400' : 
+        'bg-yellow-400'
+      }`}></div>
+      <span class="text-xs text-gray-400">
+        {stat.trend === 'up' ? 'Trending up' : 
+         stat.trend === 'down' ? 'Trending down' : 
+         'Stable'}
+      </span>
+      {'change' in stat && stat.change && (
+        <span class="text-xs text-gray-500 ml-1">({stat.change})</span>
+      )}
+    </div>
+  )}
+  
+  <!-- Optional threshold indicator for PerformanceMetric type -->
+  {'threshold' in stat && stat.threshold && (
+    <div class="mt-2">
+      <div class={`w-full h-1 rounded-full ${
+        stat.threshold === 'good' ? 'bg-green-400' : 
+        stat.threshold === 'warning' ? 'bg-yellow-400' : 
+        'bg-red-400'
+      }`}></div>
+      {'target' in stat && stat.target && (
+        <div class="text-xs text-gray-500 mt-1">
+          Target: {stat.target}
+        </div>
+      )}
+    </div>
+  )}
+</div>
+
+<style>
+  .animate-fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+// Feature showcase card component
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Icon } from '../Icon';
+import type { Feature } from '../../types/data';
+
+interface Props {
+  feature: Feature;
+  index?: number;
+  className?: string;
+}
+
+const { feature, index = 0, className = '' } = Astro.props;
+const animationDelay = `${200 + (index * 100)}ms`;
+---
+
+<Card className={`group hover:scale-105 transition-all duration-300 bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 backdrop-blur-sm animate-fade-in-up ${className}`} style={{ animationDelay }}>
+  <CardHeader>
+    <!-- Feature icon with gradient -->
+    <div class={`w-12 h-12 rounded-lg bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
+      <Icon iconName={feature.icon} className="w-6 h-6 text-white" client:load />
+    </div>
+    
+    <CardTitle className="text-white group-hover:text-blue-200 transition-colors duration-300">
+      {feature.title}
+    </CardTitle>
+  </CardHeader>
+  
+  <CardContent>
+    <p class="text-gray-300 group-hover:text-gray-200 transition-colors duration-300 mb-4">
+      {feature.description}
+    </p>
+    
+    <!-- Feature benefits (if available) -->
+    {feature.benefits && feature.benefits.length > 0 && (
+      <ul class="space-y-1">
+        {feature.benefits.map((benefit) => (
+          <li class="text-sm text-gray-400 flex items-center group-hover:text-gray-300 transition-colors duration-300">
+            <Icon iconName="Check" className="w-3 h-3 text-green-400 mr-2 flex-shrink-0" client:load />
+            <span>{benefit}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </CardContent>
+</Card>
+
+<style>
+  .animate-fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

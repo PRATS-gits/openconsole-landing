@@ -1,0 +1,71 @@
+---
+// Cloud integrations showcase
+import IntegrationCard from '../common/IntegrationCard.astro';
+import StatCard from '../common/StatCard.astro';
+import { integrations } from '../../data/integrations';
+import { integrationStats } from '../../data/stats';
+
+interface Props {
+  className?: string;
+}
+
+const { className = '' } = Astro.props;
+---
+
+<section 
+  id="integrations" 
+  class={`py-20 px-4 sm:px-6 lg:px-8 relative ${className}`}
+>
+  <!-- Background gradient -->
+  <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/5 to-blue-900/5"></div>
+  
+  <div class="max-w-7xl mx-auto relative z-10">
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-bold text-white mb-4 animate-fade-in-up">
+        Connect everything you use
+      </h2>
+      <p class="text-xl text-gray-300 max-w-3xl mx-auto animate-fade-in-up animation-delay-200">
+        Seamlessly integrate with your favorite tools and services. From cloud providers to databases, 
+        monitoring tools to CI/CD pipelines.
+      </p>
+    </div>
+
+    <!-- Integrations grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
+      {integrations.map((integration, index) => (
+        <IntegrationCard integration={integration} index={index} />
+      ))}
+    </div>
+    
+    <!-- Integration stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      {integrationStats.map((stat, index) => (
+        <StatCard stat={stat} index={index} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .animate-fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
