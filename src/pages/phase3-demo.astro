@@ -1,0 +1,327 @@
+---
+// Demo page for Phase 3 Context & State Management features
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Phase 3 Demo - Context & State Management">
+  <main class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900/10 to-purple-900/10 p-8">
+    <div class="max-w-4xl mx-auto">
+      <!-- Page Header -->
+      <header class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-white mb-4">
+          🎉 Phase 3: Context & State Management
+        </h1>
+        <p class="text-xl text-gray-300">
+          Demo of our new theme context, custom hooks, and state management features
+        </p>
+      </header>
+
+      <!-- Demo Content -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Theme Management Section -->
+        <section class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6">
+          <h2 class="text-2xl font-semibold text-white mb-4">🎨 Theme Management</h2>
+          <p class="text-gray-300 mb-4">
+            Our theme context provides persistent theme switching with system preference detection.
+          </p>
+          
+          <!-- Theme Toggle Demo Component -->
+          <div id="theme-demo" class="space-y-4">
+            <div class="flex gap-4 flex-wrap">
+              <div id="theme-toggle-icon"></div>
+              <div id="theme-toggle-text"></div>
+              <div id="theme-toggle-both"></div>
+            </div>
+            
+            <div class="text-sm text-gray-400">
+              <p>Current theme: <span id="current-theme" class="font-mono">-</span></p>
+              <p>Resolved theme: <span id="resolved-theme" class="font-mono">-</span></p>
+              <p>System theme: <span id="system-theme" class="font-mono">-</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Responsive Hooks Section -->
+        <section class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6">
+          <h2 class="text-2xl font-semibold text-white mb-4">📱 Responsive Hooks</h2>
+          <p class="text-gray-300 mb-4">
+            Media query hooks provide responsive behavior and device detection.
+          </p>
+          
+          <div class="space-y-3 text-sm">
+            <div class="grid grid-cols-2 gap-2">
+              <span class="text-gray-400">Is Mobile:</span>
+              <span id="is-mobile" class="font-mono text-blue-300">-</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <span class="text-gray-400">Is Desktop:</span>
+              <span id="is-desktop" class="font-mono text-blue-300">-</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <span class="text-gray-400">Current Breakpoint:</span>
+              <span id="current-breakpoint" class="font-mono text-green-300">-</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <span class="text-gray-400">Touch Device:</span>
+              <span id="is-touch" class="font-mono text-purple-300">-</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <span class="text-gray-400">Reduced Motion:</span>
+              <span id="reduced-motion" class="font-mono text-yellow-300">-</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Animation Hooks Section -->
+        <section class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6">
+          <h2 class="text-2xl font-semibold text-white mb-4">🎬 Animation Hooks</h2>
+          <p class="text-gray-300 mb-4">
+            Animation controls with customizable duration and delay settings.
+          </p>
+          
+          <div class="space-y-4">
+            <div class="flex gap-2 flex-wrap">
+              <button 
+                id="start-animation" 
+                class="px-3 py-1 bg-green-500/20 text-green-300 border border-green-500/30 rounded"
+              >
+                Start
+              </button>
+              <button 
+                id="stop-animation" 
+                class="px-3 py-1 bg-red-500/20 text-red-300 border border-red-500/30 rounded"
+              >
+                Stop
+              </button>
+              <button 
+                id="toggle-animation" 
+                class="px-3 py-1 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded"
+              >
+                Toggle
+              </button>
+            </div>
+            
+            <div class="text-sm">
+              <p class="text-gray-400">Animation Status: 
+                <span id="animation-status" class="font-mono text-cyan-300">stopped</span>
+              </p>
+            </div>
+            
+            <!-- Animation Demo Element -->
+            <div 
+              id="animation-demo-box" 
+              class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg transition-transform duration-300"
+            ></div>
+          </div>
+        </section>
+
+        <!-- Storage Hooks Section -->
+        <section class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6">
+          <h2 class="text-2xl font-semibold text-white mb-4">💾 Storage Hooks</h2>
+          <p class="text-gray-300 mb-4">
+            Persistent storage with automatic synchronization across tabs.
+          </p>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm text-gray-400 mb-1">Demo Value:</label>
+              <input 
+                id="storage-input" 
+                type="text" 
+                placeholder="Enter a value..."
+                class="w-full px-3 py-2 bg-white/10 border border-white/20 rounded text-white placeholder-gray-400"
+              />
+            </div>
+            
+            <div class="flex gap-2">
+              <button 
+                id="save-storage" 
+                class="px-3 py-1 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded"
+              >
+                Save
+              </button>
+              <button 
+                id="clear-storage" 
+                class="px-3 py-1 bg-red-500/20 text-red-300 border border-red-500/30 rounded"
+              >
+                Clear
+              </button>
+            </div>
+            
+            <div class="text-sm">
+              <p class="text-gray-400">Stored Value: 
+                <span id="stored-value" class="font-mono text-green-300">none</span>
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Features Summary -->
+      <section class="mt-12 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 rounded-xl p-6">
+        <h2 class="text-2xl font-semibold text-white mb-4">✨ Phase 3 Features Implemented</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h3 class="text-lg font-medium text-blue-300 mb-2">🎨 Theme Context</h3>
+            <ul class="text-sm text-gray-300 space-y-1">
+              <li>• System preference detection</li>
+              <li>• localStorage persistence</li>
+              <li>• Cross-tab synchronization</li>
+              <li>• SSR compatibility</li>
+              <li>• TypeScript safety</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="text-lg font-medium text-green-300 mb-2">🎣 Custom Hooks</h3>
+            <ul class="text-sm text-gray-300 space-y-1">
+              <li>• useMediaQuery for responsive design</li>
+              <li>• useAnimation for state management</li>
+              <li>• useLocalStorage for persistence</li>
+              <li>• useBreakpoints for device detection</li>
+              <li>• Performance optimized</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  /* Animation demo styles */
+  .animate-spin-demo {
+    transform: rotate(360deg);
+  }
+  
+  .animate-scale-demo {
+    transform: scale(1.2);
+  }
+  
+  .animate-bounce-demo {
+    animation: bounce 1s infinite;
+  }
+  
+  @keyframes bounce {
+    0%, 20%, 53%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40%, 43% {
+      transform: translateY(-10px);
+    }
+    70% {
+      transform: translateY(-5px);
+    }
+  }
+</style>
+
+<script>
+  // Demo script to show Phase 3 functionality
+  // Note: This is a simplified demo - in real usage, you'd use the React components with hooks
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('🎉 Phase 3 Demo: Context & State Management loaded!');
+    
+    // Simulate theme context updates
+    const updateThemeDisplay = () => {
+      const currentTheme = localStorage.getItem('openconsole-theme') || 'system';
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      const resolvedTheme = currentTheme === 'system' ? systemTheme : currentTheme;
+      
+      document.getElementById('current-theme').textContent = currentTheme;
+      document.getElementById('resolved-theme').textContent = resolvedTheme;
+      document.getElementById('system-theme').textContent = systemTheme;
+    };
+    
+    // Simulate responsive hook updates
+    const updateResponsiveDisplay = () => {
+      const isMobile = window.innerWidth < 768;
+      const isDesktop = window.innerWidth >= 1024;
+      const isTouch = 'ontouchstart' in window;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      
+      let breakpoint = 'xs';
+      if (window.innerWidth >= 1536) breakpoint = '2xl';
+      else if (window.innerWidth >= 1280) breakpoint = 'xl';
+      else if (window.innerWidth >= 1024) breakpoint = 'lg';
+      else if (window.innerWidth >= 768) breakpoint = 'md';
+      else if (window.innerWidth >= 640) breakpoint = 'sm';
+      
+      document.getElementById('is-mobile').textContent = isMobile ? 'true' : 'false';
+      document.getElementById('is-desktop').textContent = isDesktop ? 'true' : 'false';
+      document.getElementById('current-breakpoint').textContent = breakpoint;
+      document.getElementById('is-touch').textContent = isTouch ? 'true' : 'false';
+      document.getElementById('reduced-motion').textContent = reducedMotion ? 'true' : 'false';
+    };
+    
+    // Animation demo
+    let isAnimating = false;
+    const animationBox = document.getElementById('animation-demo-box');
+    const animationStatus = document.getElementById('animation-status');
+    
+    const updateAnimationStatus = () => {
+      animationStatus.textContent = isAnimating ? 'running' : 'stopped';
+      if (isAnimating) {
+        animationBox.classList.add('animate-scale-demo');
+      } else {
+        animationBox.classList.remove('animate-scale-demo');
+      }
+    };
+    
+    document.getElementById('start-animation').addEventListener('click', () => {
+      isAnimating = true;
+      updateAnimationStatus();
+    });
+    
+    document.getElementById('stop-animation').addEventListener('click', () => {
+      isAnimating = false;
+      updateAnimationStatus();
+    });
+    
+    document.getElementById('toggle-animation').addEventListener('click', () => {
+      isAnimating = !isAnimating;
+      updateAnimationStatus();
+    });
+    
+    // Storage demo
+    const storageInput = document.getElementById('storage-input');
+    const storedValueDisplay = document.getElementById('stored-value');
+    const storageKey = 'demo-storage-value';
+    
+    const updateStorageDisplay = () => {
+      const value = localStorage.getItem(storageKey);
+      storedValueDisplay.textContent = value || 'none';
+      if (value) {
+        storageInput.value = value;
+      }
+    };
+    
+    document.getElementById('save-storage').addEventListener('click', () => {
+      const value = storageInput.value.trim();
+      if (value) {
+        localStorage.setItem(storageKey, value);
+        updateStorageDisplay();
+      }
+    });
+    
+    document.getElementById('clear-storage').addEventListener('click', () => {
+      localStorage.removeItem(storageKey);
+      storageInput.value = '';
+      updateStorageDisplay();
+    });
+    
+    // Initialize displays
+    updateThemeDisplay();
+    updateResponsiveDisplay();
+    updateAnimationStatus();
+    updateStorageDisplay();
+    
+    // Listen for resize events
+    window.addEventListener('resize', updateResponsiveDisplay);
+    
+    // Listen for storage events
+    window.addEventListener('storage', updateStorageDisplay);
+    
+    console.log('✅ All Phase 3 demo features initialized successfully!');
+  });
+</script>
