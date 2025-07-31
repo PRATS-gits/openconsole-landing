@@ -28,6 +28,18 @@ import '../styles/global.css';
 // Generate canonical URL
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
 
+// Critical resources to preload
+const criticalResources = [
+	'/icons/aws-svgrepo-com.svg',
+	'/icons/gcp-svgrepo-com.svg',
+	'/icons/azure-svgrepo-com.svg',
+	'/icons/OpenConsole.svg'
+];
+
+// Performance optimization flags
+const isDevelopment = import.meta.env.DEV;
+const isProduction = import.meta.env.PROD;
+
 // Generate Open Graph image URL with proper base path
 const ogImageURL = new URL(import.meta.env.BASE_URL + ogImage.replace('/', ''), Astro.site).href;
 
@@ -116,6 +128,52 @@ const twitterCardData = generateTwitterCardData(title, description, ogImageURL);
 				"url": Astro.site?.href
 			}
 		})}></script>
+		
+		<!-- Performance Optimizations -->
+		{criticalResources.map(resource => (
+			<link rel="preload" href={import.meta.env.BASE_URL + resource.replace('/', '')} as="image" />
+		))}
+		
+		<!-- DNS Prefetch for external resources -->
+		<link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
+		<link rel="dns-prefetch" href="//unpkg.com" />
+		
+		<!-- Resource Hints -->
+		<link rel="preload" href="/og-image.png" as="image" />
+		<link rel="preload" href="/favicon.svg" as="image" />
+		
+		{isProduction && (
+			<>
+				<!-- Service Worker Registration -->
+				<script>
+					if ('serviceWorker' in navigator) {
+						window.addEventListener('load', () => {
+							navigator.serviceWorker.register('/sw.js')
+								.then(registration => {
+									console.log('SW registered: ', registration);
+								})
+								.catch(registrationError => {
+									console.log('SW registration failed: ', registrationError);
+								});
+						});
+					}
+				</script>
+				
+				<!-- Performance Monitoring -->
+				<script>
+					// Simple performance monitoring
+					if (typeof window !== 'undefined') {
+						window.addEventListener('load', () => {
+							setTimeout(() => {
+								console.log('Page loaded successfully - Performance optimized build');
+								// Basic timing info
+								console.log('Navigation start time:', performance.timing?.navigationStart || 'N/A');
+							}, 1000);
+						});
+					}
+				</script>
+			</>
+		)}
 	</head>
 	<body class="min-h-screen bg-slate-900">
 		<slot />
