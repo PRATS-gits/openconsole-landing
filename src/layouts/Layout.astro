@@ -2,21 +2,25 @@
 export interface Props {
 	title?: string;
 	description?: string;
+	keywords?: string;
 	ogImage?: string;
 	canonical?: string;
 	type?: 'website' | 'article';
 	author?: string;
-	keywords?: string;
+	structuredData?: any;
 }
+
+import { generateOpenGraphData, generateTwitterCardData } from '@/utils/seo';
 
 const { 
 	title = "OpenConsole - Unified Cloud Console", 
 	description = "Seamlessly integrate and manage your cloud infrastructure across AWS, GCP, and Azure. Deploy faster, scale smarter, and monitor everything from one beautiful interface.",
+	keywords = "cloud management, AWS, GCP, Azure, DevOps, infrastructure, deployment, monitoring",
 	ogImage = "/og-image.png",
 	canonical,
 	type = "website",
 	author = "OpenConsole Team",
-	keywords = "cloud management, AWS, GCP, Azure, DevOps, infrastructure, deployment, monitoring"
+	structuredData
 } = Astro.props;
 
 import '../styles/global.css';
@@ -27,26 +31,9 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
 // Generate Open Graph image URL with proper base path
 const ogImageURL = new URL(import.meta.env.BASE_URL + ogImage.replace('/', ''), Astro.site).href;
 
-// Structured data for better SEO
-const structuredData = {
-	"@context": "https://schema.org",
-	"@type": "SoftwareApplication",
-	"name": "OpenConsole",
-	"description": description,
-	"url": Astro.site?.href,
-	"applicationCategory": "DeveloperApplication",
-	"operatingSystem": "Web",
-	"offers": {
-		"@type": "Offer",
-		"price": "0",
-		"priceCurrency": "USD"
-	},
-	"provider": {
-		"@type": "Organization",
-		"name": "OpenConsole",
-		"url": Astro.site?.href
-	}
-};
+// Generate enhanced social media metadata
+const openGraphData = generateOpenGraphData(title, description, ogImageURL, canonicalURL);
+const twitterCardData = generateTwitterCardData(title, description, ogImageURL);
 ---
 
 <!doctype html>
@@ -70,29 +57,35 @@ const structuredData = {
 		<meta name="language" content="English" />
 		<meta name="revisit-after" content="7 days" />
 		
+		<!-- Enhanced Open Graph / Facebook -->
+		<meta property="og:title" content={openGraphData["og:title"]} />
+		<meta property="og:description" content={openGraphData["og:description"]} />
+		<meta property="og:image" content={openGraphData["og:image"]} />
+		<meta property="og:url" content={openGraphData["og:url"]} />
+		<meta property="og:type" content={openGraphData["og:type"]} />
+		<meta property="og:site_name" content={openGraphData["og:site_name"]} />
+		
+		<!-- Enhanced Twitter -->
+		<meta name="twitter:card" content={twitterCardData["twitter:card"]} />
+		<meta name="twitter:title" content={twitterCardData["twitter:title"]} />
+		<meta name="twitter:description" content={twitterCardData["twitter:description"]} />
+		<meta name="twitter:image" content={twitterCardData["twitter:image"]} />
+		<meta name="twitter:creator" content={twitterCardData["twitter:creator"]} />
+		
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content={type} />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:image" content={ogImageURL} />
+		
+		<!-- Additional SEO Meta Tags -->
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={`${title} - Preview`} />
-		<meta property="og:site_name" content="OpenConsole" />
 		<meta property="og:locale" content="en_US" />
-		
-		<!-- Twitter -->
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={canonicalURL} />
-		<meta property="twitter:title" content={title} />
-		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={ogImageURL} />
 		<meta property="twitter:image:alt" content={`${title} - Preview`} />
-		<meta property="twitter:creator" content="@OpenConsole" />
 		<meta property="twitter:site" content="@OpenConsole" />
 		
-		<!-- Additional SEO Meta Tags -->
+		<!-- PWA and Theme Meta Tags -->
 		<meta name="theme-color" content="#0f172a" />
 		<meta name="msapplication-TileColor" content="#0f172a" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
@@ -104,7 +97,25 @@ const structuredData = {
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		
 		<!-- JSON-LD Structured Data -->
-		<script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData || {
+			"@context": "https://schema.org",
+			"@type": "SoftwareApplication",
+			"name": "OpenConsole",
+			"description": description,
+			"url": Astro.site?.href,
+			"applicationCategory": "DeveloperApplication",
+			"operatingSystem": "Web",
+			"offers": {
+				"@type": "Offer",
+				"price": "0",
+				"priceCurrency": "USD"
+			},
+			"provider": {
+				"@type": "Organization",
+				"name": "OpenConsole",
+				"url": Astro.site?.href
+			}
+		})}></script>
 	</head>
 	<body class="min-h-screen bg-slate-900">
 		<slot />

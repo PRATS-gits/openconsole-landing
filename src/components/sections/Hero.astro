@@ -4,7 +4,7 @@ import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
 import CloudCard from '../common/CloudCard.astro';
 import { cloudProviders } from '../../data/cloudProviders';
-import { Icon } from '../Icon';
+import { Star, Play, ArrowRight } from 'lucide-react';
 
 interface Props {
   className?: string;
@@ -24,7 +24,7 @@ const { className = '' } = Astro.props;
   <div class="max-w-7xl mx-auto text-center relative z-10">
     <!-- Hero badge -->
     <Badge className="mb-4 bg-blue-500/20 text-blue-300 border-blue-500/30 animate-pulse hover:animate-none transition-all duration-300 hover:scale-105">
-      <Icon iconName="Star" className="w-3 h-3 mr-1" client:load />
+      <Star className="w-3 h-3 mr-1 animate-spin-slow" aria-hidden="true" />
       Next-gen cloud management
     </Badge>
     
@@ -44,13 +44,9 @@ const { className = '' } = Astro.props;
     
     <!-- CTA buttons -->
     <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12 animate-fade-in-up animation-delay-600">
-      <Button 
-        size="lg" 
-        className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 px-8 py-6 text-lg group" 
-        client:load
-      >
+            <Button size="lg" className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 px-8 py-6 text-lg group" client:load>
         Start Your Journey
-        <Icon iconName="ArrowRight" className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" client:load />
+        <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
       </Button>
       
       <Button 
@@ -59,7 +55,7 @@ const { className = '' } = Astro.props;
         className="border-white/20 text-white hover:bg-white/10 px-8 py-6 text-lg group" 
         client:load
       >
-        <Icon iconName="Play" className="mr-2 w-5 h-5 group-hover:scale-110 transition-transform" client:load />
+        <Play className="mr-2 w-5 h-5 group-hover:scale-110 transition-transform" />
         Watch Demo
       </Button>
     </div>
