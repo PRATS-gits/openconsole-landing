@@ -1,0 +1,78 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0f172a"/>
+  
+  <!-- Grid Pattern -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  
+  <!-- Logo Background Circle -->
+  <circle cx="180" cy="315" r="80" fill="#3b82f6" opacity="0.1"/>
+  <circle cx="180" cy="315" r="60" fill="#3b82f6" opacity="0.2"/>
+  
+  <!-- OpenConsole Logo (Simplified) -->
+  <rect x="150" y="285" width="60" height="60" rx="12" fill="#3b82f6"/>
+  <rect x="160" y="295" width="40" height="8" fill="white" opacity="0.9"/>
+  <rect x="160" y="307" width="30" height="6" fill="white" opacity="0.7"/>
+  <rect x="160" y="317" width="35" height="6" fill="white" opacity="0.7"/>
+  <rect x="160" y="327" width="25" height="6" fill="white" opacity="0.5"/>
+  
+  <!-- Main Title -->
+  <text x="300" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700" fill="white">
+    OpenConsole
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="300" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400" fill="#94a3b8">
+    Unified Cloud Console
+  </text>
+  
+  <!-- Feature Pills -->
+  <rect x="300" y="380" width="120" height="36" rx="18" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="360" y="402" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#3b82f6" text-anchor="middle">
+    Multi-Cloud
+  </text>
+  
+  <rect x="440" y="380" width="100" height="36" rx="18" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="490" y="402" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#10b981" text-anchor="middle">
+    Fast Deploy
+  </text>
+  
+  <rect x="560" y="380" width="120" height="36" rx="18" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  <text x="620" y="402" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#f59e0b" text-anchor="middle">
+    Easy Monitor
+  </text>
+  
+  <!-- Cloud Provider Icons (Simplified) -->
+  <!-- AWS -->
+  <rect x="850" y="200" width="60" height="40" rx="8" fill="#FF9900" opacity="0.9"/>
+  <text x="880" y="225" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="white" text-anchor="middle">
+    AWS
+  </text>
+  
+  <!-- GCP -->
+  <rect x="930" y="200" width="60" height="40" rx="8" fill="#4285F4" opacity="0.9"/>
+  <text x="960" y="225" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="white" text-anchor="middle">
+    GCP
+  </text>
+  
+  <!-- Azure -->
+  <rect x="1010" y="200" width="60" height="40" rx="8" fill="#0078D4" opacity="0.9"/>
+  <text x="1040" y="225" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="white" text-anchor="middle">
+    Azure
+  </text>
+  
+  <!-- Connection Lines -->
+  <line x1="300" y1="500" x2="880" y2="260" stroke="#3b82f6" stroke-width="2" opacity="0.5"/>
+  <line x1="350" y1="500" x2="960" y2="260" stroke="#3b82f6" stroke-width="2" opacity="0.5"/>
+  <line x1="400" y1="500" x2="1040" y2="260" stroke="#3b82f6" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Bottom tagline -->
+  <text x="300" y="520" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="400" fill="#64748b">
+    Deploy faster, scale smarter, monitor everything
+  </text>
+</svg>
