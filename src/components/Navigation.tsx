@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 
 interface NavigationProps {
   baseUrl?: string;
+  className?: string;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({ baseUrl = "/" }) => {

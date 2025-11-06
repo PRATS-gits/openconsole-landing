@@ -10,7 +10,8 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "baseUrl": ".",
+    // "baseUrl": ".",
+    "outDir": ".",
     "paths": {
       "@/*": ["./src/*"]
     }
